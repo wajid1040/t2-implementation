@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — ActivityHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1b2a; --navy-mid: #1b2e45; --navy-light: #243b55;
+      --gold: #c9a84c; --gold-light: #e8c97a; --cream: #f9f5ee;
+      --text-muted-custom: #8a9bb0; --white: #ffffff;
+      --success-custom: #2ecc8f; --danger-custom: #e05c5c;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); margin: 0; }
+    h1,h2,h3 { font-family: 'Playfair Display', serif; }
+
+    /* NAVBAR */
+    .navbar-custom { background: var(--navy); border-bottom: 2px solid var(--gold); padding: 0.85rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+    .navbar-brand-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white) !important; }
+    .navbar-brand-text span { color: var(--gold); }
+    .nav-link-custom { color: rgba(255,255,255,0.75) !important; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem !important; border-radius: 6px; transition: all 0.25s; }
+    .nav-link-custom:hover, .nav-link-custom.active { color: var(--gold) !important; background: rgba(201,168,76,0.1); }
+    .navbar-toggler { border-color: var(--gold) !important; }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important; }
+    .btn-gold { background: var(--gold); color: var(--navy); font-weight: 600; border: none; border-radius: 8px; padding: 0.45rem 1.2rem; font-size: 0.88rem; transition: all 0.25s; }
+    .btn-gold:hover { background: var(--gold-light); color: var(--navy); transform: translateY(-1px); }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 4rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .page-header-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; }
+    .page-header-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); font-weight: 900; margin-bottom: 0.5rem; }
+    .page-header-sub { color: rgba(255,255,255,0.55); font-size: 1rem; }
+
+    /* BREADCRUMB */
+    .breadcrumb-custom { background: none; padding: 0; margin-bottom: 0; }
+    .breadcrumb-item a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.82rem; }
+    .breadcrumb-item.active { color: var(--gold); font-size: 0.82rem; }
+    .breadcrumb-item+.breadcrumb-item::before { color: rgba(255,255,255,0.25); }
+
+    /* FORM CARD */
+    .form-card {
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.08);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 40px rgba(13,27,42,0.08);
+    }
+    .form-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid rgba(13,27,42,0.06);
+    }
+    .form-section-title i { color: var(--gold); font-size: 1rem; }
+
+    /* FORM FIELDS */
+    .form-label-custom { font-weight: 600; font-size: 0.85rem; color: var(--navy); margin-bottom: 0.4rem; display: block; }
+    .form-label-custom span { color: var(--danger-custom); }
+    .form-control-custom, .form-select-custom {
+      width: 100%;
+      border: 1.5px solid rgba(13,27,42,0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-control-custom:focus, .form-select-custom:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+    .form-control-custom.is-valid { border-color: var(--success-custom); }
+    .form-control-custom.is-invalid { border-color: var(--danger-custom); }
+    .field-feedback { font-size: 0.75rem; margin-top: 4px; }
+    .field-feedback.valid { color: var(--success-custom); }
+    .field-feedback.invalid { color: var(--danger-custom); }
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap .field-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; pointer-events: none; }
+    .input-icon-wrap .field-icon.valid { color: var(--success-custom); }
+    .input-icon-wrap .field-icon.invalid { color: var(--danger-custom); }
+
+    /* PROGRESS STEPPER */
+    .stepper { display: flex; align-items: center; gap: 0; margin-bottom: 2.5rem; }
+    .step-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem;
+      border: 2px solid rgba(13,27,42,0.15);
+      color: var(--text-muted-custom);
+      background: var(--white);
+      transition: all 0.3s;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .step-dot.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .step-dot.done { background: var(--success-custom); color: var(--white); border-color: var(--success-custom); }
+    .step-line { flex: 1; height: 2px; background: rgba(13,27,42,0.1); position: relative; }
+    .step-line.done { background: var(--success-custom); }
+    .step-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted-custom); text-align: center; margin-top: 4px; }
+    .step-wrap { display: flex; flex-direction: column; align-items: center; }
+
+    /* SUBMIT BUTTON */
+    .btn-submit {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--gold);
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(13,27,42,0.2); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* SIDEBAR */
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.08);
+      border-radius: 18px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 2px solid rgba(13,27,42,0.06); }
+    .event-option-card {
+      border: 1.5px solid rgba(13,27,42,0.1);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .event-option-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+    .event-option-card.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+    .event-option-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+    .event-option-meta { font-size: 0.75rem; color: var(--text-muted-custom); margin-top: 3px; }
+    .event-option-badge { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 0.15rem 0.5rem; border-radius: 50px; }
+
+    /* SUCCESS CARD */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13,27,42,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-overlay.show { display: flex; }
+    .success-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      text-align: center;
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 30px 80px rgba(13,27,42,0.3);
+      animation: pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes pop-in { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+    .success-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #2ecc8f, #27ae60); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.2rem; color: white; }
+    .success-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .success-id { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); border-radius: 10px; padding: 0.6rem 1.2rem; display: inline-block; font-weight: 700; color: var(--gold); font-size: 1.1rem; margin: 0.8rem 0; letter-spacing: 2px; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 2rem 0; border-top: 2px solid var(--gold); text-align: center; font-size: 0.82rem; }
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-text" href="index.html">Activity<span>Hub</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom active" href="register.html"><i class="bi bi-pencil-square me-1"></i>Register</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="participation.html"><i class="bi bi-table me-1"></i>Participation</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="certificates.html"><i class="bi bi-award me-1"></i>Certificates</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container position-relative">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-custom">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Register</li>
+      </ol>
+    </nav>
+    <div class="page-header-label mt-2">Step 1 of 2</div>
+    <h1 class="page-header-title">Activity Registration</h1>
+    <p class="page-header-sub">Fill in your details below to register for your chosen event.</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- LEFT: FORM -->
+    <div class="col-lg-8">
+      <!-- Stepper -->
+      <div class="d-flex align-items-center mb-4 gap-2">
+        <div class="step-wrap">
+          <div class="step-dot active" id="step1dot">1</div>
+          <div class="step-label">Details</div>
+        </div>
+        <div class="step-line" id="line1"></div>
+        <div class="step-wrap">
+          <div class="step-dot" id="step2dot">2</div>
+          <div class="step-label">Confirm</div>
+        </div>
+        <div class="step-line" id="line2"></div>
+        <div class="step-wrap">
+          <div class="step-dot" id="step3dot">3</div>
+          <div class="step-label">Done</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="regForm" novalidate>
+
+          <!-- Section 1: Personal Info -->
+          <div class="form-section-title"><i class="bi bi-person-circle"></i>Personal Information</div>
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <label class="form-label-custom">Full Name <span>*</span></label>
+              <div class="input-icon-wrap">
+                <input type="text" class="form-control-custom" id="fullName" placeholder="e.g. Arjun Sharma" oninput="validateField(this)"/>
+                <i class="bi field-icon" id="fullName-icon"></i>
+              </div>
+              <div class="field-feedback" id="fullName-feedback"></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label-custom">Student ID <span>*</span></label>
+              <div class="input-icon-wrap">
+                <input type="text" class="form-control-custom" id="studentId" placeholder="e.g. 2023CS045" oninput="validateField(this)"/>
+                <i class="bi field-icon" id="studentId-icon"></i>
+              </div>
+              <div class="field-feedback" id="studentId-feedback"></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label-custom">Email Address <span>*</span></label>
+              <div class="input-icon-wrap">
+                <input type="email" class="form-control-custom" id="email" placeholder="your@college.edu" oninput="validateField(this)"/>
+                <i class="bi field-icon" id="email-icon"></i>
+              </div>
+              <div class="field-feedback" id="email-feedback"></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label-custom">Phone Number <span>*</span></label>
+              <div class="input-icon-wrap">
+                <input type="tel" class="form-control-custom" id="phone" placeholder="10-digit number" oninput="validateField(this)" maxlength="10"/>
+                <i class="bi field-icon" id="phone-icon"></i>
+              </div>
+              <div class="field-feedback" id="phone-feedback"></div>
+            </div>
+          </div>
+
+          <!-- Section 2: Academic Info -->
+          <div class="form-section-title"><i class="bi bi-mortarboard"></i>Academic Details</div>
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <label class="form-label-custom">Department <span>*</span></label>
+              <select class="form-select-custom" id="department" onchange="validateField(this)">
+                <option value="">Select Department</option>
+                <option>Computer Science & Engineering</option>
+                <option>Information Technology</option>
+                <option>Electronics & Communication</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Electrical Engineering</option>
+                <option>Business Administration</option>
+              </select>
+              <div class="field-feedback" id="department-feedback"></div>
+            </div>
+            <div class="col-sm-3">
+              <label class="form-label-custom">Year <span>*</span></label>
+              <select class="form-select-custom" id="year" onchange="validateField(this)">
+                <option value="">Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+              <div class="field-feedback" id="year-feedback"></div>
+            </div>
+            <div class="col-sm-3">
+              <label class="form-label-custom">Section</label>
+              <select class="form-select-custom" id="section">
+                <option value="">Section</option>
+                <option>A</option><option>B</option><option>C</option><option>D</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section 3: Event -->
+          <div class="form-section-title"><i class="bi bi-calendar3-event"></i>Event Selection</div>
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <label class="form-label-custom">Select Event <span>*</span></label>
+              <select class="form-select-custom" id="eventSelect" onchange="updateEventPreview(this.value); validateField(this)">
+                <option value="">-- Choose an event --</option>
+                <option value="hackathon">National Hackathon 2025 (Jan 18) — Technical</option>
+                <option value="cultural">Annual Cultural Fest (Jan 22) — Cultural</option>
+                <option value="cricket">Inter-College Cricket (Jan 29) — Sports</option>
+                <option value="aiml">AI & ML Workshop (Feb 05) — Workshop</option>
+                <option value="arts">Fine Arts Exhibition (Feb 14) — Cultural</option>
+              </select>
+              <div class="field-feedback" id="eventSelect-feedback"></div>
+            </div>
+            <div class="col-12" id="eventPreview" style="display:none;">
+              <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:1rem 1.2rem;">
+                <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:600;margin-bottom:0.6rem;">Selected Event</div>
+                <div style="font-weight:700;color:var(--navy);font-size:0.95rem;" id="previewName">—</div>
+                <div style="font-size:0.8rem;color:var(--text-muted-custom);margin-top:4px;" id="previewMeta">—</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom">T-Shirt Size (if applicable)</label>
+              <div class="d-flex gap-2 flex-wrap">
+                <label class="size-opt" style="cursor:pointer;">
+                  <input type="radio" name="tshirt" value="S" style="display:none;" class="tshirt-radio"/>
+                  <div class="size-btn" onclick="selectSize(this)">S</div>
+                </label>
+                <label class="size-opt" style="cursor:pointer;">
+                  <input type="radio" name="tshirt" value="M" style="display:none;" class="tshirt-radio"/>
+                  <div class="size-btn" onclick="selectSize(this)">M</div>
+                </label>
+                <label class="size-opt" style="cursor:pointer;">
+                  <input type="radio" name="tshirt" value="L" style="display:none;" class="tshirt-radio"/>
+                  <div class="size-btn" onclick="selectSize(this)">L</div>
+                </label>
+                <label class="size-opt" style="cursor:pointer;">
+                  <input type="radio" name="tshirt" value="XL" style="display:none;" class="tshirt-radio"/>
+                  <div class="size-btn" onclick="selectSize(this)">XL</div>
+                </label>
+                <label class="size-opt" style="cursor:pointer;">
+                  <input type="radio" name="tshirt" value="XXL" style="display:none;" class="tshirt-radio"/>
+                  <div class="size-btn" onclick="selectSize(this)">XXL</div>
+                </label>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom">Remarks / Special Requirements</label>
+              <textarea class="form-control-custom" id="remarks" rows="3" placeholder="Any dietary requirements, accessibility needs, or additional notes..." style="resize:vertical;"></textarea>
+            </div>
+          </div>
+
+          <!-- Checkbox -->
+          <div class="mb-4">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <input type="checkbox" id="agreeCheck" style="margin-top:3px;width:16px;height:16px;accent-color:var(--navy);flex-shrink:0;" onchange="checkboxChanged()"/>
+              <label for="agreeCheck" style="font-size:0.85rem;color:#556;line-height:1.6;cursor:pointer;">
+                I confirm that the information provided is accurate and I agree to abide by the event rules and regulations. I understand that my registration may be cancelled if I fail to comply.
+              </label>
+            </div>
+            <div class="field-feedback" id="agree-feedback"></div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn" disabled>
+            <i class="bi bi-send"></i>Submit Registration
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <div class="col-lg-4">
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="bi bi-info-circle me-2" style="color:var(--gold)"></i>Registration Info</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:0.85rem;color:#556;">
+          <li style="display:flex;gap:8px;padding:0.5rem 0;border-bottom:1px solid rgba(13,27,42,0.05);">
+            <i class="bi bi-check-circle-fill" style="color:var(--success-custom);margin-top:2px;flex-shrink:0;"></i>
+            Registration is free for all enrolled students
+          </li>
+          <li style="display:flex;gap:8px;padding:0.5rem 0;border-bottom:1px solid rgba(13,27,42,0.05);">
+            <i class="bi bi-check-circle-fill" style="color:var(--success-custom);margin-top:2px;flex-shrink:0;"></i>
+            Confirmation email will be sent within 24 hours
+          </li>
+          <li style="display:flex;gap:8px;padding:0.5rem 0;border-bottom:1px solid rgba(13,27,42,0.05);">
+            <i class="bi bi-check-circle-fill" style="color:var(--success-custom);margin-top:2px;flex-shrink:0;"></i>
+            Carry your student ID to the event
+          </li>
+          <li style="display:flex;gap:8px;padding:0.5rem 0;">
+            <i class="bi bi-check-circle-fill" style="color:var(--success-custom);margin-top:2px;flex-shrink:0;"></i>
+            Certificate issued after event completion
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="bi bi-calendar3 me-2" style="color:var(--gold)"></i>Open Events</div>
+        <div class="event-option-card" onclick="quickSelect('hackathon')">
+          <div style="display:flex;justify-content:space-between;align-items:start;">
+            <div class="event-option-name">National Hackathon 2025</div>
+            <span class="event-option-badge" style="background:rgba(13,27,42,0.08);color:var(--navy);">Tech</span>
+          </div>
+          <div class="event-option-meta"><i class="bi bi-calendar3 me-1"></i>Jan 18 &nbsp;|&nbsp; <i class="bi bi-people me-1"></i>18 seats left</div>
+        </div>
+        <div class="event-option-card" onclick="quickSelect('aiml')">
+          <div style="display:flex;justify-content:space-between;align-items:start;">
+            <div class="event-option-name">AI & ML Workshop</div>
+            <span class="event-option-badge" style="background:rgba(201,168,76,0.15);color:#7a6020;">Workshop</span>
+          </div>
+          <div class="event-option-meta"><i class="bi bi-calendar3 me-1"></i>Feb 05 &nbsp;|&nbsp; <i class="bi bi-people me-1"></i>25 seats left</div>
+        </div>
+        <div class="event-option-card" onclick="quickSelect('cricket')">
+          <div style="display:flex;justify-content:space-between;align-items:start;">
+            <div class="event-option-name">Inter-College Cricket</div>
+            <span class="event-option-badge" style="background:rgba(46,204,113,0.1);color:#1a7a46;">Sports</span>
+          </div>
+          <div class="event-option-meta"><i class="bi bi-calendar3 me-1"></i>Jan 29 &nbsp;|&nbsp; <i class="bi bi-people me-1"></i>30 seats left</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card" style="background:linear-gradient(135deg,var(--navy),var(--navy-light));border-color:rgba(201,168,76,0.2);">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:600;margin-bottom:0.8rem;">Need Help?</div>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.85rem;margin-bottom:1rem;line-height:1.6;">Contact the Student Activity Cell for any registration issues.</p>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);"><i class="bi bi-envelope me-2" style="color:var(--gold);"></i>activities@college.edu</div>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.4rem;"><i class="bi bi-telephone me-2" style="color:var(--gold);"></i>+91 98765 43210</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+    <h2 class="success-title">Registered!</h2>
+    <p style="color:#556;font-size:0.9rem;margin-bottom:0.5rem;">Your registration was successful.</p>
+    <div class="success-id" id="regId">REG-000000</div>
+    <p style="color:#889;font-size:0.8rem;margin-bottom:1.5rem;">Save this ID for reference. A confirmation will be sent to your email.</p>
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+      <a href="participation.html" class="btn btn-sm" style="background:var(--navy);color:var(--gold);border-radius:8px;padding:0.5rem 1.2rem;font-weight:600;">View Records</a>
+      <button onclick="resetForm()" class="btn btn-sm btn-outline-secondary" style="border-radius:8px;padding:0.5rem 1.2rem;">Register Another</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <span>ActivityHub</span> — Student Activity Registration System &nbsp;|&nbsp; Academic Project © 2025
+  </div>
+</footer>
+
+<style>
+  .size-btn {
+    border: 1.5px solid rgba(13,27,42,0.15);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .size-btn:hover { border-color: var(--gold); }
+  .size-btn.selected { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const eventData = {
+    hackathon: { name: 'National Hackathon 2025', meta: 'Jan 18, 2025  •  CS Block Lab 301  •  18 seats left' },
+    cultural:  { name: 'Annual Cultural Fest',    meta: 'Jan 22, 2025  •  Main Auditorium  •  8 seats left' },
+    cricket:   { name: 'Inter-College Cricket',   meta: 'Jan 29, 2025  •  Sports Ground  •  30 seats left' },
+    aiml:      { name: 'AI & ML Workshop',        meta: 'Feb 05, 2025  •  Seminar Hall B  •  25 seats left' },
+    arts:      { name: 'Fine Arts Exhibition',    meta: 'Feb 14, 2025  •  Art Gallery Block D  •  40 seats left' },
+  };
+
+  function updateEventPreview(val) {
+    const preview = document.getElementById('eventPreview');
+    if (!val) { preview.style.display = 'none'; return; }
+    preview.style.display = 'block';
+    document.getElementById('previewName').textContent = eventData[val]?.name || '—';
+    document.getElementById('previewMeta').textContent = eventData[val]?.meta || '—';
+  }
+
+  function quickSelect(val) {
+    const sel = document.getElementById('eventSelect');
+    sel.value = val;
+    updateEventPreview(val);
+    document.querySelectorAll('.event-option-card').forEach(c => c.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    sel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function selectSize(el) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    el.closest('label').querySelector('input').checked = true;
+  }
+
+  const rules = {
+    fullName: v => v.trim().length >= 3 || 'Name must be at least 3 characters',
+    studentId: v => /^[A-Za-z0-9]{5,12}$/.test(v.trim()) || 'Invalid Student ID format',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Enter a valid email address',
+    phone: v => /^\d{10}$/.test(v) || 'Enter a valid 10-digit phone number',
+    department: v => v !== '' || 'Please select your department',
+    year: v => v !== '' || 'Please select your year',
+    eventSelect: v => v !== '' || 'Please select an event',
+  };
+
+  function validateField(el) {
+    const id = el.id;
+    const val = el.value;
+    const rule = rules[id];
+    if (!rule) return true;
+    const result = rule(val);
+    const isValid = result === true;
+    el.classList.toggle('is-valid', isValid);
+    el.classList.toggle('is-invalid', !isValid);
+    const fb = document.getElementById(id + '-feedback');
+    const icon = document.getElementById(id + '-icon');
+    if (fb) {
+      fb.textContent = isValid ? '✓ Looks good' : (typeof result === 'string' ? result : 'Invalid input');
+      fb.className = 'field-feedback ' + (isValid ? 'valid' : 'invalid');
+    }
+    if (icon) {
+      icon.className = 'bi field-icon ' + (isValid ? 'bi-check-circle valid' : 'bi-x-circle invalid');
+    }
+    checkSubmitBtn();
+    return isValid;
+  }
+
+  function checkboxChanged() {
+    const fb = document.getElementById('agree-feedback');
+    if (document.getElementById('agreeCheck').checked) {
+      fb.textContent = ''; fb.className = 'field-feedback';
+    }
+    checkSubmitBtn();
+  }
+
+  function checkSubmitBtn() {
+    const required = ['fullName','studentId','email','phone','department','year','eventSelect'];
+    const allValid = required.every(id => {
+      const el = document.getElementById(id);
+      return el && rules[id] && rules[id](el.value) === true;
+    });
+    const agreed = document.getElementById('agreeCheck').checked;
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = !(allValid && agreed);
+
+    // Update stepper
+    if (allValid) {
+      document.getElementById('step1dot').className = 'step-dot done';
+      document.getElementById('step1dot').innerHTML = '<i class="bi bi-check-lg"></i>';
+      document.getElementById('step2dot').className = 'step-dot active';
+      document.getElementById('line1').className = 'step-line done';
+    }
+  }
+
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Submitting...';
+
+    setTimeout(() => {
+      const id = 'REG-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('regId').textContent = id;
+      document.getElementById('successOverlay').classList.add('show');
+      document.getElementById('step2dot').className = 'step-dot done';
+      document.getElementById('step2dot').innerHTML = '<i class="bi bi-check-lg"></i>';
+      document.getElementById('step3dot').className = 'step-dot done active';
+      document.getElementById('step3dot').innerHTML = '<i class="bi bi-check-lg"></i>';
+      document.getElementById('line2').className = 'step-line done';
+    }, 1800);
+  });
+
+  function resetForm() {
+    document.getElementById('regForm').reset();
+    document.getElementById('successOverlay').classList.remove('show');
+    document.getElementById('eventPreview').style.display = 'none';
+    document.querySelectorAll('.is-valid, .is-invalid').forEach(el => { el.classList.remove('is-valid','is-invalid'); });
+    document.querySelectorAll('.field-feedback').forEach(el => { el.textContent = ''; });
+    document.querySelectorAll('.field-icon').forEach(el => { el.className = 'bi field-icon'; });
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('step1dot').className = 'step-dot active';
+    document.getElementById('step1dot').textContent = '1';
+    document.getElementById('step2dot').className = 'step-dot';
+    document.getElementById('step2dot').textContent = '2';
+    document.getElementById('step3dot').className = 'step-dot';
+    document.getElementById('step3dot').textContent = '3';
+    document.getElementById('line1').className = 'step-line';
+    document.getElementById('line2').className = 'step-line';
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').innerHTML = '<i class="bi bi-send"></i>Submit Registration';
+  }
+</script>
+</body>
+</html>

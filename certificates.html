@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Certificates — ActivityHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:#0d1b2a;--navy-mid:#1b2e45;--navy-light:#243b55;
+      --gold:#c9a84c;--gold-light:#e8c97a;--cream:#f9f5ee;
+      --text-muted-custom:#8a9bb0;--white:#ffffff;--success-custom:#2ecc8f;
+    }
+    *{box-sizing:border-box;} body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);margin:0;}
+    h1,h2,h3{font-family:'Playfair Display',serif;}
+
+    /* NAVBAR */
+    .navbar-custom{background:var(--navy);border-bottom:2px solid var(--gold);padding:.85rem 0;position:sticky;top:0;z-index:1000;box-shadow:0 4px 30px rgba(0,0,0,.3);}
+    .navbar-brand-text{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white)!important;}
+    .navbar-brand-text span{color:var(--gold);}
+    .nav-link-custom{color:rgba(255,255,255,.75)!important;font-weight:500;font-size:.9rem;padding:.5rem 1rem!important;border-radius:6px;transition:all .25s;}
+    .nav-link-custom:hover,.nav-link-custom.active{color:var(--gold)!important;background:rgba(201,168,76,.1);}
+    .navbar-toggler{border-color:var(--gold)!important;}
+    .navbar-toggler-icon{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")!important;}
+
+    /* PAGE HEADER */
+    .page-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);padding:4rem 0 3rem;position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:50px 50px;}
+    .page-header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:60px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);}
+    .page-header-label{font-size:.75rem;text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:.5rem;}
+    .page-header-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);font-weight:900;margin-bottom:.5rem;}
+    .page-header-sub{color:rgba(255,255,255,.55);font-size:1rem;}
+    .breadcrumb-custom{background:none;padding:0;margin-bottom:0;}
+    .breadcrumb-item a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;}
+    .breadcrumb-item.active{color:var(--gold);font-size:.82rem;}
+    .breadcrumb-item+.breadcrumb-item::before{color:rgba(255,255,255,.25);}
+
+    /* CERT CARD */
+    .cert-card{background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:20px;overflow:hidden;transition:all .3s ease;height:100%;}
+    .cert-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(13,27,42,.1);border-color:rgba(201,168,76,.3);}
+    .cert-header{background:linear-gradient(135deg,var(--navy),var(--navy-light));padding:2rem;text-align:center;position:relative;overflow:hidden;}
+    .cert-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,.1),transparent 70%);}
+    .cert-medal{width:64px;height:64px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.8rem;color:var(--navy);box-shadow:0 4px 20px rgba(201,168,76,.3);position:relative;z-index:1;}
+    .cert-student-name{font-family:'Playfair Display',serif;color:var(--white);font-size:1.1rem;font-weight:700;position:relative;z-index:1;}
+    .cert-student-id{color:rgba(255,255,255,.45);font-size:.75rem;letter-spacing:1px;margin-top:2px;position:relative;z-index:1;}
+    .cert-body{padding:1.5rem;}
+    .cert-event{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
+    .cert-meta{font-size:.78rem;color:var(--text-muted-custom);display:flex;flex-direction:column;gap:.25rem;margin-bottom:1rem;}
+    .cert-meta span{display:flex;align-items:center;gap:.4rem;}
+    .cert-meta i{color:var(--gold);font-size:.72rem;}
+    .cert-type-badge{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;padding:.25rem .7rem;border-radius:50px;display:inline-block;margin-bottom:1rem;}
+    .cert-type-participation{background:rgba(46,204,143,.1);color:#1a7a50;}
+    .cert-type-winner{background:rgba(201,168,76,.15);color:#7a6020;}
+    .cert-type-runner{background:rgba(50,100,180,.1);color:#1a3a7a;}
+    .cert-type-merit{background:rgba(180,50,120,.1);color:#7a1a4a;}
+    .cert-actions{display:flex;gap:.6rem;}
+    .btn-view{flex:1;background:var(--navy);color:var(--gold);border:none;border-radius:9px;padding:.55rem;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:6px;}
+    .btn-view:hover{background:var(--gold);color:var(--navy);}
+    .btn-dl{background:rgba(13,27,42,.06);border:none;border-radius:9px;padding:.55rem .8rem;font-size:.82rem;cursor:pointer;color:var(--navy);font-family:'DM Sans',sans-serif;transition:all .2s;}
+    .btn-dl:hover{background:rgba(13,27,42,.12);}
+
+    /* CERTIFICATE VIEWER */
+    .cert-viewer-overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,.85);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:1rem;}
+    .cert-viewer-overlay.show{display:flex;}
+    .cert-document{background:var(--white);max-width:720px;width:100%;border-radius:4px;position:relative;animation:cert-appear .4s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes cert-appear{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+    .cert-doc-inner{padding:3rem;border:12px solid transparent;background:linear-gradient(var(--white),var(--white)) padding-box, linear-gradient(135deg,var(--gold),#8b6914,var(--gold)) border-box;position:relative;}
+    .cert-doc-inner::before{content:'';position:absolute;inset:20px;border:1px solid rgba(201,168,76,.25);pointer-events:none;}
+    .cert-corner{position:absolute;width:40px;height:40px;border-color:var(--gold);}
+    .cert-corner.tl{top:10px;left:10px;border-top:3px solid;border-left:3px solid;}
+    .cert-corner.tr{top:10px;right:10px;border-top:3px solid;border-right:3px solid;}
+    .cert-corner.bl{bottom:10px;left:10px;border-bottom:3px solid;border-left:3px solid;}
+    .cert-corner.br{bottom:10px;right:10px;border-bottom:3px solid;border-right:3px solid;}
+    .cert-org{font-size:.72rem;text-transform:uppercase;letter-spacing:3px;color:var(--gold);text-align:center;margin-bottom:.3rem;}
+    .cert-heading{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--navy);text-align:center;margin-bottom:.2rem;}
+    .cert-sub{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-muted-custom);text-align:center;font-size:.95rem;margin-bottom:1.5rem;}
+    .cert-divider{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.8rem auto;}
+    .cert-presented{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted-custom);text-align:center;}
+    .cert-name-display{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--navy);text-align:center;margin:.5rem 0;border-bottom:2px solid rgba(201,168,76,.3);padding-bottom:.5rem;}
+    .cert-for{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:#556;text-align:center;margin:.5rem 0 .3rem;}
+    .cert-event-display{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--navy);text-align:center;margin-bottom:1.5rem;}
+    .cert-sign-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(13,27,42,.06);}
+    .cert-sign-col{text-align:center;}
+    .cert-sign-line{border-bottom:1.5px solid var(--navy);width:120px;margin-bottom:4px;}
+    .cert-sign-label{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted-custom);}
+    .cert-seal{width:60px;height:60px;background:linear-gradient(135deg,var(--gold),#8b6914);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--white);box-shadow:0 3px 12px rgba(201,168,76,.3);}
+    .close-viewer{position:absolute;top:-1rem;right:-1rem;width:36px;height:36px;background:var(--white);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+
+    /* SEARCH/FILTER */
+    .control-bar-cert{background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:14px;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+    .search-wrap{position:relative;flex:1;min-width:200px;}
+    .search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted-custom);font-size:.9rem;}
+    .search-wrap input{width:100%;border:1.5px solid rgba(13,27,42,.12);border-radius:8px;padding:.45rem .9rem .45rem 2.2rem;font-size:.88rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;color:var(--navy);}
+    .search-wrap input:focus{border-color:var(--gold);}
+    .filter-select{border:1.5px solid rgba(13,27,42,.12);border-radius:8px;padding:.45rem .9rem;font-size:.85rem;font-family:'DM Sans',sans-serif;color:var(--navy);background:var(--white);outline:none;cursor:pointer;}
+
+    /* FOOTER */
+    footer{background:var(--navy);color:rgba(255,255,255,.6);padding:2rem 0;border-top:2px solid var(--gold);text-align:center;font-size:.82rem;}
+    footer span{color:var(--gold);}
+
+    @media print{
+      body > *:not(.cert-viewer-overlay){display:none!important;}
+      .cert-viewer-overlay{position:static!important;display:block!important;background:none!important;padding:0!important;}
+      .close-viewer{display:none!important;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-text" href="index.html">Activity<span>Hub</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="register.html"><i class="bi bi-pencil-square me-1"></i>Register</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="participation.html"><i class="bi bi-table me-1"></i>Participation</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom active" href="certificates.html"><i class="bi bi-award me-1"></i>Certificates</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container position-relative">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-custom">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Certificates</li>
+      </ol>
+    </nav>
+    <div class="page-header-label mt-2">Achievements</div>
+    <h1 class="page-header-title">Certificates</h1>
+    <p class="page-header-sub">View and download your activity participation certificates.</p>
+  </div>
+</div>
+
+<div class="container py-5">
+
+  <!-- SUMMARY -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div style="background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:14px;padding:1.2rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);">6</div>
+        <div style="font-size:.75rem;color:var(--text-muted-custom);text-transform:uppercase;letter-spacing:.8px;">Total Issued</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div style="background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:14px;padding:1.2rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);">2</div>
+        <div style="font-size:.75rem;color:var(--text-muted-custom);text-transform:uppercase;letter-spacing:.8px;">Winner Awards</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div style="background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:14px;padding:1.2rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--success-custom);">3</div>
+        <div style="font-size:.75rem;color:var(--text-muted-custom);text-transform:uppercase;letter-spacing:.8px;">Participation</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div style="background:var(--white);border:1px solid rgba(13,27,42,.08);border-radius:14px;padding:1.2rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#7a1a4a;">1</div>
+        <div style="font-size:.75rem;color:var(--text-muted-custom);text-transform:uppercase;letter-spacing:.8px;">Merit Award</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH/FILTER -->
+  <div class="control-bar-cert">
+    <div class="search-wrap">
+      <i class="bi bi-search"></i>
+      <input type="text" id="certSearch" placeholder="Search certificates…" oninput="filterCerts()"/>
+    </div>
+    <select class="filter-select" id="certTypeFilter" onchange="filterCerts()">
+      <option value="">All Types</option>
+      <option>Participation</option><option>Winner</option><option>Runner Up</option><option>Merit</option>
+    </select>
+    <select class="filter-select" id="certCatFilter" onchange="filterCerts()">
+      <option value="">All Categories</option>
+      <option>Technical</option><option>Cultural</option><option>Sports</option><option>Workshop</option><option>Seminar</option>
+    </select>
+  </div>
+
+  <!-- CERT CARDS -->
+  <div class="row g-4" id="certGrid"></div>
+  <div id="certEmpty" style="display:none;text-align:center;padding:3rem;">
+    <i class="bi bi-award" style="font-size:2.5rem;color:var(--text-muted-custom);"></i>
+    <p style="margin-top:.8rem;color:var(--text-muted-custom);">No certificates found.</p>
+  </div>
+
+</div>
+
+<!-- CERTIFICATE VIEWER -->
+<div class="cert-viewer-overlay" id="certViewer">
+  <div class="cert-document">
+    <button class="close-viewer" onclick="closeViewer()"><i class="bi bi-x"></i></button>
+    <div class="cert-doc-inner">
+      <div class="cert-corner tl"></div>
+      <div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div>
+      <div class="cert-corner br"></div>
+      <div class="cert-org">ActivityHub — College Activity Cell</div>
+      <div class="cert-heading">Certificate</div>
+      <div class="cert-sub" id="docType">of Participation</div>
+      <div class="cert-divider"></div>
+      <div class="cert-presented">This is proudly presented to</div>
+      <div class="cert-name-display" id="docName">—</div>
+      <div class="cert-for">for successfully participating in</div>
+      <div class="cert-event-display" id="docEvent">—</div>
+      <div style="text-align:center;font-size:.82rem;color:var(--text-muted-custom);">
+        <span id="docDate">—</span> &nbsp;·&nbsp; <span id="docVenue">—</span>
+      </div>
+      <div class="cert-sign-row">
+        <div class="cert-sign-col">
+          <div class="cert-sign-line"></div>
+          <div class="cert-sign-label">Event Coordinator</div>
+        </div>
+        <div class="cert-seal"><i class="bi bi-award-fill"></i></div>
+        <div class="cert-sign-col">
+          <div class="cert-sign-line"></div>
+          <div class="cert-sign-label">Principal</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1rem;">
+        <div style="font-size:.65rem;color:rgba(13,27,42,.3);letter-spacing:1.5px;text-transform:uppercase;" id="docId">CERT-000000</div>
+      </div>
+    </div>
+    <div style="padding:1rem 1.5rem;display:flex;justify-content:flex-end;gap:.8rem;">
+      <button onclick="closeViewer()" style="background:rgba(13,27,42,.06);border:none;border-radius:8px;padding:.5rem 1.2rem;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Close</button>
+      <button onclick="window.print()" style="background:var(--navy);color:var(--gold);border:none;border-radius:8px;padding:.5rem 1.2rem;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;"><i class="bi bi-printer me-1"></i>Print / Save</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="container"><span>ActivityHub</span> — Student Activity Registration System &nbsp;|&nbsp; Academic Project © 2025</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const certs = [
+  {id:'CERT-100124',student:'Arjun Sharma',dept:'CSE • 3rd Year',event:'National Hackathon 2025',cat:'Technical',type:'Winner',date:'Jan 18, 2025',venue:'CS Block Lab 301',coord:'Dr. Ramesh Kumar'},
+  {id:'CERT-100236',student:'Sneha Joshi',dept:'ECE • 2nd Year',event:'AI & ML Workshop',cat:'Workshop',type:'Participation',date:'Feb 05, 2025',venue:'Seminar Hall B',coord:'Dr. Priya Nair'},
+  {id:'CERT-100348',student:'Ananya Reddy',dept:'IT • 3rd Year',event:'National Hackathon 2025',cat:'Technical',type:'Runner Up',date:'Jan 18, 2025',venue:'CS Block Lab 301',coord:'Dr. Ramesh Kumar'},
+  {id:'CERT-100462',student:'Karthik Menon',dept:'Civil • 2nd Year',event:'Annual Cultural Fest',cat:'Cultural',type:'Winner',date:'Jan 22, 2025',venue:'Main Auditorium',coord:'Prof. Anita Sharma'},
+  {id:'CERT-100571',student:'Divya Krishnan',dept:'EEE • 3rd Year',event:'Career Guidance Seminar',cat:'Seminar',type:'Participation',date:'Feb 10, 2025',venue:'Conference Hall',coord:'Dr. Vijay Mehta'},
+  {id:'CERT-100689',student:'Lakshmi Iyer',dept:'BA • 2nd Year',event:'Annual Cultural Fest',cat:'Cultural',type:'Merit',date:'Jan 22, 2025',venue:'Main Auditorium',coord:'Prof. Anita Sharma'},
+];
+
+const typeClass = {Participation:'cert-type-participation',Winner:'cert-type-winner','Runner Up':'cert-type-runner',Merit:'cert-type-merit'};
+const catColors = {Technical:'#1b2e45',Cultural:'#5c2e44',Sports:'#1a3a2a',Workshop:'#4a4a25',Seminar:'#1a2a3a'};
+const catIcon = {Technical:'bi-cpu-fill',Cultural:'bi-music-note-beamed',Sports:'bi-trophy-fill',Workshop:'bi-robot',Seminar:'bi-mic-fill'};
+
+function filterCerts() {
+  const q = document.getElementById('certSearch').value.toLowerCase();
+  const type = document.getElementById('certTypeFilter').value;
+  const cat = document.getElementById('certCatFilter').value;
+  const filtered = certs.filter(c => {
+    const matchQ = !q || c.student.toLowerCase().includes(q) || c.event.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+    return matchQ && (!type || c.type === type) && (!cat || c.cat === cat);
+  });
+  renderCerts(filtered);
+}
+
+function renderCerts(list) {
+  const grid = document.getElementById('certGrid');
+  const empty = document.getElementById('certEmpty');
+  if (!list.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = list.map(c => `
+    <div class="col-sm-6 col-lg-4">
+      <div class="cert-card">
+        <div class="cert-header" style="background:linear-gradient(135deg,${catColors[c.cat]||'#1b2e45'},#243b55)">
+          <div class="cert-medal"><i class="bi ${catIcon[c.cat]||'bi-award'}"></i></div>
+          <div class="cert-student-name">${c.student}</div>
+          <div class="cert-student-id">${c.dept} · ${c.id}</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-event">${c.event}</div>
+          <div class="cert-meta">
+            <span><i class="bi bi-calendar3"></i>${c.date}</span>
+            <span><i class="bi bi-geo-alt"></i>${c.venue}</span>
+            <span><i class="bi bi-person"></i>${c.coord}</span>
+          </div>
+          <div><span class="cert-type-badge ${typeClass[c.type]||''}">${c.type}</span></div>
+          <div class="cert-actions">
+            <button class="btn-view" onclick='viewCert(${JSON.stringify(c).replace(/'/g,"&#39;")})'>
+              <i class="bi bi-eye"></i>View Certificate
+            </button>
+            <button class="btn-dl" onclick="window.print()" title="Print"><i class="bi bi-printer"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function viewCert(c) {
+  const typeLabel = c.type === 'Participation' ? 'of Participation' : c.type === 'Winner' ? 'of Excellence — Winner' : c.type === 'Runner Up' ? 'of Excellence — Runner Up' : 'of Merit';
+  document.getElementById('docType').textContent = typeLabel;
+  document.getElementById('docName').textContent = c.student;
+  document.getElementById('docEvent').textContent = c.event;
+  document.getElementById('docDate').textContent = c.date;
+  document.getElementById('docVenue').textContent = c.venue;
+  document.getElementById('docId').textContent = c.id;
+  document.getElementById('certViewer').classList.add('show');
+}
+
+function closeViewer() {
+  document.getElementById('certViewer').classList.remove('show');
+}
+
+document.getElementById('certViewer').addEventListener('click', function(e) {
+  if (e.target === this) closeViewer();
+});
+
+renderCerts(certs);
+</script>
+</body>
+</html>

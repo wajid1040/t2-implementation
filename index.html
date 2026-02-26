@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ActivityHub — Student Activity Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #1b2e45;
+      --navy-light: #243b55;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f9f5ee;
+      --text-muted-custom: #8a9bb0;
+      --white: #ffffff;
+      --success-custom: #2ecc8f;
+      --danger-custom: #e05c5c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display-font { font-family: 'Playfair Display', serif; }
+
+    /* ── NAVBAR ── */
+    .navbar-custom {
+      background: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.85rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .navbar-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white) !important;
+      letter-spacing: 0.5px;
+    }
+    .navbar-brand-text span { color: var(--gold); }
+    .nav-link-custom {
+      color: rgba(255,255,255,0.75) !important;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      padding: 0.5rem 1rem !important;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+    .nav-link-custom:hover, .nav-link-custom.active {
+      color: var(--gold) !important;
+      background: rgba(201,168,76,0.1);
+    }
+    .navbar-toggler { border-color: var(--gold) !important; }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 1.2rem;
+      font-size: 0.88rem;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover { background: var(--gold-light); color: var(--navy); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(201,168,76,0.35); }
+
+    /* ── HERO ── */
+    .hero-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a3a5c 100%);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 65%);
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .gold-line { color: var(--gold); display: block; }
+    .hero-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-card-float {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      width: 100%;
+      max-width: 380px;
+      animation: float-card 5s ease-in-out infinite;
+    }
+    @keyframes float-card { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    .upcoming-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .mini-event {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mini-event:last-child { border-bottom: none; }
+    .mini-event-date {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      text-align: center;
+      min-width: 52px;
+    }
+    .mini-event-date .day { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .mini-event-date .mon { font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+    .mini-event-title { color: var(--white); font-weight: 500; font-size: 0.9rem; }
+    .mini-event-cat { font-size: 0.72rem; color: rgba(255,255,255,0.45); }
+
+    /* ── SECTION ── */
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.1);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(13,27,42,0.06);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1.5px solid rgba(13,27,42,0.15);
+      background: transparent;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy);
+      color: var(--gold);
+      border-color: var(--navy);
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-input-wrap i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted-custom);
+      font-size: 0.9rem;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      border: 1.5px solid rgba(13,27,42,0.12);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem 0.45rem 2.2rem;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      color: var(--navy);
+    }
+    .search-input-wrap input:focus { border-color: var(--gold); }
+
+    /* ── ACTIVITY CARDS ── */
+    .activity-card {
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .activity-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(13,27,42,0.12);
+      border-color: rgba(201,168,76,0.3);
+    }
+    .card-img-area {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img-area .icon-bg {
+      font-size: 4rem;
+      opacity: 0.25;
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      transition: transform 0.3s ease;
+    }
+    .activity-card:hover .icon-bg { transform: scale(1.15) rotate(-5deg); }
+    .card-img-area .icon-main { font-size: 2.8rem; color: rgba(255,255,255,0.9); position: relative; z-index: 1; }
+    .bg-tech { background: linear-gradient(135deg, #1b2e45, #243b55); }
+    .bg-sports { background: linear-gradient(135deg, #1a3a2a, #2e5c3f); }
+    .bg-cultural { background: linear-gradient(135deg, #3a1a2a, #5c2e44); }
+    .bg-workshop { background: linear-gradient(135deg, #2a2a1a, #4a4a25); }
+    .bg-seminar { background: linear-gradient(135deg, #1a2a3a, #2e445c); }
+    .bg-arts { background: linear-gradient(135deg, #3a1a1a, #5c3030); }
+    .card-body-custom { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .card-category-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+    .badge-tech { background: rgba(13,27,42,0.08); color: var(--navy); }
+    .badge-sports { background: rgba(46,204,113,0.1); color: #1a7a46; }
+    .badge-cultural { background: rgba(180,50,120,0.1); color: #7a1a4a; }
+    .badge-workshop { background: rgba(201,168,76,0.15); color: #7a6020; }
+    .badge-seminar { background: rgba(50,100,180,0.1); color: #1a3a7a; }
+    .badge-arts { background: rgba(200,60,60,0.1); color: #7a1a1a; }
+    .card-title-custom {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .card-desc { font-size: 0.85rem; color: #556; line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+    .card-meta { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.2rem; }
+    .card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted-custom);
+    }
+    .card-meta-item i { color: var(--gold); font-size: 0.75rem; width: 14px; }
+    .seats-bar-wrap { margin-bottom: 1.2rem; }
+    .seats-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted-custom); margin-bottom: 4px; }
+    .seats-bar { height: 4px; background: rgba(13,27,42,0.08); border-radius: 2px; overflow: hidden; }
+    .seats-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.6s ease; }
+    .btn-register {
+      width: 100%;
+      background: var(--navy);
+      color: var(--gold);
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-register:hover { background: var(--gold); color: var(--navy); transform: translateY(-1px); }
+    .btn-register.closed { background: rgba(13,27,42,0.06); color: var(--text-muted-custom); cursor: not-allowed; }
+
+    /* ── TOAST ── */
+    .toast-custom {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 10px 40px rgba(13,27,42,0.3);
+      transform: translateX(120%);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      min-width: 280px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .toast-custom.show { transform: translateX(0); }
+    .toast-custom i { font-size: 1.2rem; color: var(--gold); }
+
+    /* ── HOW IT WORKS ── */
+    .step-card {
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.08);
+      border-radius: 18px;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .step-card:hover { border-color: var(--gold); box-shadow: 0 12px 35px rgba(201,168,76,0.1); }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(201,168,76,0.12);
+      position: absolute;
+      top: 0.5rem;
+      right: 1rem;
+      line-height: 1;
+    }
+    .step-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+    .step-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.85rem; color: #667; line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 0 1.5rem;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.5rem; }
+    .footer-brand span { color: var(--gold); }
+    .footer-link { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; display: block; margin-bottom: 0.4rem; transition: color 0.2s; }
+    .footer-link:hover { color: var(--gold); }
+    .footer-divider { border-color: rgba(255,255,255,0.08); margin: 2rem 0 1.2rem; }
+    .footer-bottom { font-size: 0.8rem; }
+
+    /* ── MODAL ── */
+    .modal-custom .modal-content {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(13,27,42,0.25);
+    }
+    .modal-custom .modal-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-bottom: 2px solid var(--gold);
+      padding: 1.5rem 2rem;
+    }
+    .modal-custom .modal-title { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.3rem; }
+    .modal-custom .btn-close { filter: invert(1); opacity: 0.7; }
+    .modal-custom .modal-body { padding: 2rem; }
+    .modal-detail-row { display: flex; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(13,27,42,0.06); font-size: 0.9rem; }
+    .modal-detail-row:last-child { border-bottom: none; }
+    .modal-detail-label { font-weight: 600; color: var(--navy); min-width: 120px; }
+    .modal-detail-val { color: #556; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-stats { gap: 1.5rem; }
+      .hero-visual { margin-top: 3rem; }
+      .filter-bar { gap: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-text" href="index.html">
+      Activity<span>Hub</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-custom active" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="register.html"><i class="bi bi-pencil-square me-1"></i>Register</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="participation.html"><i class="bi bi-table me-1"></i>Participation</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="certificates.html"><i class="bi bi-award me-1"></i>Certificates</a></li>
+        <li class="nav-item ms-lg-2">
+          <a href="register.html" class="btn btn-gold"><i class="bi bi-plus-circle me-1"></i>Register Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-grid-bg"></div>
+  <div class="container py-5 position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge"><span class="dot"></span>Academic Year 2024–25</div>
+        <h1 class="hero-title">
+          Discover &<br/>
+          <span class="gold-line">Participate</span>
+          In Activities
+        </h1>
+        <p class="hero-desc">A centralized portal to explore, register, and track your participation in all college activities — technical, cultural, sports, and more.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#activities" class="btn btn-gold px-4 py-2 fs-6"><i class="bi bi-grid me-2"></i>Browse Activities</a>
+          <a href="participation.html" class="btn btn-outline-light px-4 py-2 fs-6" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8)"><i class="bi bi-person-check me-2"></i>My Records</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" id="counter-events">0</div>
+            <div class="stat-label">Events Listed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="counter-students">0</div>
+            <div class="stat-label">Registrations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="counter-certs">0</div>
+            <div class="stat-label">Certificates</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 hero-visual">
+        <div class="hero-card-float">
+          <div class="upcoming-label"><i class="bi bi-calendar3 me-2"></i>Upcoming Events</div>
+          <div class="mini-event">
+            <div class="mini-event-date"><div class="day">18</div><div class="mon">Jan</div></div>
+            <div><div class="mini-event-title">National Hackathon 2025</div><div class="mini-event-cat">Technical • CS Block</div></div>
+          </div>
+          <div class="mini-event">
+            <div class="mini-event-date"><div class="day">22</div><div class="mon">Jan</div></div>
+            <div><div class="mini-event-title">Annual Cultural Fest</div><div class="mini-event-cat">Cultural • Main Auditorium</div></div>
+          </div>
+          <div class="mini-event">
+            <div class="mini-event-date"><div class="day">29</div><div class="mon">Jan</div></div>
+            <div><div class="mini-event-title">Inter-College Cricket</div><div class="mini-event-cat">Sports • Sports Ground</div></div>
+          </div>
+          <div class="mini-event">
+            <div class="mini-event-date"><div class="day">05</div><div class="mon">Feb</div></div>
+            <div><div class="mini-event-title">AI/ML Workshop</div><div class="mini-event-cat">Workshop • Seminar Hall</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-6 py-5" style="background:var(--white);">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <div class="section-label">Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="text-muted" style="max-width:480px;margin:auto;font-size:0.95rem;">From discovery to certification — four simple steps to complete your activity journey.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="bi bi-search"></i></div>
+          <div class="step-title">Discover</div>
+          <p class="step-desc">Browse through all available activities filtered by category, date, or availability.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="bi bi-pencil-square"></i></div>
+          <div class="step-title">Register</div>
+          <p class="step-desc">Fill out the registration form with your details and submit to reserve your spot.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="bi bi-person-check"></i></div>
+          <div class="step-title">Participate</div>
+          <p class="step-desc">Attend the event and your participation gets recorded in the system automatically.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i class="bi bi-award"></i></div>
+          <div class="step-title">Certify</div>
+          <p class="step-desc">Download your certificate once the event coordinator approves your participation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES SECTION -->
+<section class="py-5" id="activities" style="background:var(--cream);">
+  <div class="container">
+    <div class="mb-5 fade-in-up">
+      <div class="section-label">Events</div>
+      <h2 class="section-title">All Activities</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar mb-4 fade-in-up">
+      <div class="search-input-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Search activities..." oninput="filterCards()"/>
+      </div>
+      <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+      <button class="filter-btn" onclick="filterCards('technical', this)">Technical</button>
+      <button class="filter-btn" onclick="filterCards('sports', this)">Sports</button>
+      <button class="filter-btn" onclick="filterCards('cultural', this)">Cultural</button>
+      <button class="filter-btn" onclick="filterCards('workshop', this)">Workshop</button>
+      <button class="filter-btn" onclick="filterCards('seminar', this)">Seminar</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="row g-4" id="cardsGrid">
+
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-4 card-item" data-category="technical">
+        <div class="activity-card">
+          <div class="card-img-area bg-tech">
+            <i class="bi bi-cpu icon-main"></i>
+            <i class="bi bi-cpu icon-bg"></i>
+          </div>
+          <div class="card-body-custom">
+            <span class="card-category-badge badge-tech">Technical</span>
+            <div class="card-title-custom">National Hackathon 2025</div>
+            <p class="card-desc">A 24-hour coding challenge where teams solve real-world problems using innovative technology solutions.</p>
+            <div class="card-meta">
+              <div class="card-meta-item"><i class="bi bi-calendar3"></i>Jan 18, 2025</div>
+              <div class="card-meta-item"><i class="bi bi-geo-alt"></i>CS Block, Lab 301</div>
+              <div class="card-meta-item"><i class="bi bi-person"></i>Dr. Ramesh Kumar</div>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label"><span>Seats Available</span><span>18 / 60</span></div>
+              <div class="seats-bar"><div class="seats-fill" style="width:70%"></div></div>
+            </div>
+            <button class="btn-register" onclick="openModal('National Hackathon 2025','Technical','Jan 18, 2025','CS Block Lab 301','Dr. Ramesh Kumar','60','42','A 24-hour coding challenge to solve real-world problems.','Open')">
+              <i class="bi bi-arrow-right-circle"></i>View & Register
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6 col-lg-4 card-item" data-category="cultural">
+        <div class="activity-card">
+          <div class="card-img-area bg-cultural">
+            <i class="bi bi-music-note-beamed icon-main"></i>
+            <i class="bi bi-music-note-beamed icon-bg"></i>
+          </div>
+          <div class="card-body-custom">
+            <span class="card-category-badge badge-cultural">Cultural</span>
+            <div class="card-title-custom">Annual Cultural Fest</div>
+            <p class="card-desc">A grand celebration of arts, music, dance, and drama featuring performances from all departments.</p>
+            <div class="card-meta">
+              <div class="card-meta-item"><i class="bi bi-calendar3"></i>Jan 22, 2025</div>
+              <div class="card-meta-item"><i class="bi bi-geo-alt"></i>Main Auditorium</div>
+              <div class="card-meta-item"><i class="bi bi-person"></i>Prof. Anita Sharma</div>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label"><span>Seats Available</span><span>8 / 200</span></div>
+              <div class="seats-bar"><div class="seats-fill" style="width:96%"></div></div>
+            </div>
+            <button class="btn-register" onclick="openModal('Annual Cultural Fest','Cultural','Jan 22, 2025','Main Auditorium','Prof. Anita Sharma','200','192','Grand celebration of arts, music, dance and drama.','Filling Fast')">
+              <i class="bi bi-arrow-right-circle"></i>View & Register
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6 col-lg-4 card-item" data-category="sports">
+        <div class="activity-card">
+          <div class="card-img-area bg-sports">
+            <i class="bi bi-trophy icon-main"></i>
+            <i class="bi bi-trophy icon-bg"></i>
+          </div>
+          <div class="card-body-custom">
+            <span class="card-category-badge badge-sports">Sports</span>
+            <div class="card-title-custom">Inter-College Cricket Tournament</div>
+            <p class="card-desc">Annual inter-college cricket championship bringing together teams from 12 colleges across the district.</p>
+            <div class="card-meta">
+              <div class="card-meta-item"><i class="bi bi-calendar3"></i>Jan 29, 2025</div>
+              <div class="card-meta-item"><i class="bi bi-geo-alt"></i>College Sports Ground</div>
+              <div class="card-meta-item"><i class="bi bi-person"></i>Mr. Suresh Patil</div>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label"><span>Seats Available</span><span>30 / 80</span></div>
+              <div class="seats-bar"><div class="seats-fill" style="width:62%"></div></div>
+            </div>
+            <button class="btn-register" onclick="openModal('Inter-College Cricket','Sports','Jan 29, 2025','Sports Ground','Mr. Suresh Patil','80','50','Annual championship with teams from 12 colleges.','Open')">
+              <i class="bi bi-arrow-right-circle"></i>View & Register
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6 col-lg-4 card-item" data-category="workshop">
+        <div class="activity-card">
+          <div class="card-img-area bg-workshop">
+            <i class="bi bi-robot icon-main"></i>
+            <i class="bi bi-robot icon-bg"></i>
+          </div>
+          <div class="card-body-custom">
+            <span class="card-category-badge badge-workshop">Workshop</span>
+            <div class="card-title-custom">AI & Machine Learning Workshop</div>
+            <p class="card-desc">Hands-on workshop covering fundamentals of AI/ML with Python, covering neural networks and data pipelines.</p>
+            <div class="card-meta">
+              <div class="card-meta-item"><i class="bi bi-calendar3"></i>Feb 05, 2025</div>
+              <div class="card-meta-item"><i class="bi bi-geo-alt"></i>Seminar Hall B</div>
+              <div class="card-meta-item"><i class="bi bi-person"></i>Dr. Priya Nair</div>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label"><span>Seats Available</span><span>25 / 50</span></div>
+              <div class="seats-bar"><div class="seats-fill" style="width:50%"></div></div>
+            </div>
+            <button class="btn-register" onclick="openModal('AI & ML Workshop','Workshop','Feb 05, 2025','Seminar Hall B','Dr. Priya Nair','50','25','Hands-on AI/ML workshop with Python.','Open')">
+              <i class="bi bi-arrow-right-circle"></i>View & Register
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-6 col-lg-4 card-item" data-category="seminar">
+        <div class="activity-card">
+          <div class="card-img-area bg-seminar">
+            <i class="bi bi-mic icon-main"></i>
+            <i class="bi bi-mic icon-bg"></i>
+          </div>
+          <div class="card-body-custom">
+            <span class="card-category-badge badge-seminar">Seminar</span>
+            <div class="card-title-custom">Career Guidance Seminar</div>
+            <p class="card-desc">Industry experts share insights on career paths, placement preparation, and emerging job market trends.</p>
+            <div class="card-meta">
+              <div class="card-meta-item"><i class="bi bi-calendar3"></i>Feb 10, 2025</div>
+              <div class="card-meta-item"><i class="bi bi-geo-alt"></i>Conference Hall</div>
+              <div class="card-meta-item"><i class="bi bi-person"></i>Dr. Vijay Mehta</div>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label"><span>Seats Available</span><span>5 / 100</span></div>
+              <div class="seats-bar"><div class="seats-fill" style="width:95%"></div></div>
+            </div>
+            <button class="btn-register closed" disabled>
+              <i class="bi bi-lock"></i>Registration Closed
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-6 col-lg-4 card-item" data-category="cultural">
+        <div class="activity-card">
+          <div class="card-img-area bg-arts">
+            <i class="bi bi-palette icon-main"></i>
+            <i class="bi bi-palette icon-bg"></i>
+          </div>
+          <div class="card-body-custom">
+            <span class="card-category-badge badge-cultural">Cultural</span>
+            <div class="card-title-custom">Fine Arts Exhibition</div>
+            <p class="card-desc">Showcase of student artworks including paintings, sculptures, and digital art at the college gallery.</p>
+            <div class="card-meta">
+              <div class="card-meta-item"><i class="bi bi-calendar3"></i>Feb 14, 2025</div>
+              <div class="card-meta-item"><i class="bi bi-geo-alt"></i>Art Gallery, Block D</div>
+              <div class="card-meta-item"><i class="bi bi-person"></i>Ms. Kavitha Reddy</div>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label"><span>Seats Available</span><span>40 / 80</span></div>
+              <div class="seats-bar"><div class="seats-fill" style="width:50%"></div></div>
+            </div>
+            <button class="btn-register" onclick="openModal('Fine Arts Exhibition','Cultural','Feb 14, 2025','Art Gallery Block D','Ms. Kavitha Reddy','80','40','Showcase of student artworks.','Open')">
+              <i class="bi bi-arrow-right-circle"></i>View & Register
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cardsGrid -->
+
+    <!-- No results -->
+    <div id="noResults" class="text-center py-5" style="display:none;">
+      <i class="bi bi-search" style="font-size:3rem;color:var(--text-muted-custom);"></i>
+      <p class="mt-3 text-muted">No activities found matching your search.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">Activity<span>Hub</span></div>
+        <p style="font-size:0.85rem;line-height:1.7;max-width:280px;margin-top:0.5rem;">A centralized student activity management portal — designed for clarity, built for participation.</p>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:1rem;">Navigation</div>
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="register.html">Register</a>
+        <a class="footer-link" href="participation.html">Participation</a>
+        <a class="footer-link" href="certificates.html">Certificates</a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:1rem;">Categories</div>
+        <a class="footer-link" href="#">Technical Events</a>
+        <a class="footer-link" href="#">Sports Activities</a>
+        <a class="footer-link" href="#">Cultural Programs</a>
+        <a class="footer-link" href="#">Workshops & Seminars</a>
+      </div>
+      <div class="col-lg-3">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:1rem;">Contact</div>
+        <div class="footer-link"><i class="bi bi-envelope me-2"></i>activities@college.edu</div>
+        <div class="footer-link"><i class="bi bi-telephone me-2"></i>+91 98765 43210</div>
+        <div class="footer-link"><i class="bi bi-geo-alt me-2"></i>Student Activity Cell, Block A</div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span>© 2025 ActivityHub. Student Activity Registration System.</span>
+      <span style="color:var(--gold);font-size:0.75rem;">Academic Project — Bootstrap 5</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div class="modal fade modal-custom" id="eventModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Event Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="modalStatusAlert" class="alert mb-3" role="alert" style="display:none;"></div>
+        <div class="modal-detail-row"><div class="modal-detail-label"><i class="bi bi-tag me-2" style="color:var(--gold)"></i>Category</div><div class="modal-detail-val" id="modalCat">—</div></div>
+        <div class="modal-detail-row"><div class="modal-detail-label"><i class="bi bi-calendar3 me-2" style="color:var(--gold)"></i>Date</div><div class="modal-detail-val" id="modalDate">—</div></div>
+        <div class="modal-detail-row"><div class="modal-detail-label"><i class="bi bi-geo-alt me-2" style="color:var(--gold)"></i>Venue</div><div class="modal-detail-val" id="modalVenue">—</div></div>
+        <div class="modal-detail-row"><div class="modal-detail-label"><i class="bi bi-person me-2" style="color:var(--gold)"></i>Coordinator</div><div class="modal-detail-val" id="modalCoord">—</div></div>
+        <div class="modal-detail-row"><div class="modal-detail-label"><i class="bi bi-people me-2" style="color:var(--gold)"></i>Capacity</div><div class="modal-detail-val" id="modalCap">—</div></div>
+        <div class="modal-detail-row"><div class="modal-detail-label"><i class="bi bi-info-circle me-2" style="color:var(--gold)"></i>Description</div><div class="modal-detail-val" id="modalDesc">—</div></div>
+      </div>
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Close</button>
+        <a href="register.html" id="modalRegisterBtn" class="btn btn-gold px-4"><i class="bi bi-pencil-square me-2"></i>Proceed to Register</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-custom" id="toast">
+  <i class="bi bi-check-circle-fill"></i>
+  <span id="toastMsg">Action completed!</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── COUNTERS ──
+  function animateCount(id, target, suffix='') {
+    let start = 0, step = target / 60;
+    const el = document.getElementById(id);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { el.textContent = target + suffix; clearInterval(timer); }
+      else el.textContent = Math.floor(start) + suffix;
+    }, 25);
+  }
+  setTimeout(() => {
+    animateCount('counter-events', 24);
+    animateCount('counter-students', 380);
+    animateCount('counter-certs', 210);
+  }, 600);
+
+  // ── FILTER ──
+  let activeCategory = 'all';
+  function filterCards(cat, btn) {
+    if (cat) activeCategory = cat;
+    if (btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const items = document.querySelectorAll('.card-item');
+    let visible = 0;
+    items.forEach(item => {
+      const matchCat = activeCategory === 'all' || item.dataset.category === activeCategory;
+      const text = item.innerText.toLowerCase();
+      const matchSearch = text.includes(search);
+      item.style.display = (matchCat && matchSearch) ? '' : 'none';
+      if (matchCat && matchSearch) visible++;
+    });
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  // ── MODAL ──
+  function openModal(title, cat, date, venue, coord, total, filled, desc, status) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalCat').textContent = cat;
+    document.getElementById('modalDate').textContent = date;
+    document.getElementById('modalVenue').textContent = venue;
+    document.getElementById('modalCoord').textContent = coord;
+    document.getElementById('modalDesc').textContent = desc;
+    const avail = parseInt(total) - parseInt(filled);
+    document.getElementById('modalCap').textContent = total + ' total, ' + avail + ' available';
+    const alertEl = document.getElementById('modalStatusAlert');
+    if (status === 'Filling Fast') {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert alert-warning mb-3';
+      alertEl.innerHTML = '<i class="bi bi-exclamation-triangle me-2"></i>Seats filling fast! Register immediately.';
+    } else if (status === 'Closed') {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert alert-danger mb-3';
+      alertEl.innerHTML = '<i class="bi bi-x-circle me-2"></i>Registration for this event is closed.';
+      document.getElementById('modalRegisterBtn').style.display = 'none';
+    } else {
+      alertEl.style.display = 'none';
+      document.getElementById('modalRegisterBtn').style.display = 'inline-flex';
+    }
+    new bootstrap.Modal(document.getElementById('eventModal')).show();
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
